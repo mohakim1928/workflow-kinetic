@@ -1,0 +1,44 @@
+$schema: "http://json-schema.org/draft-07/schema#"
+$id: "https://raw.githubusercontent.com/flowexec/flow/HEAD/types/common/schema.yaml"
+
+title: Common
+description: Common definitions used across the Flow CLI types.
+definitions:
+  Visibility:
+    type: string
+    description: |
+      The visibility of the executables to Flow.
+      If not set, the visibility will default to `public`.
+      
+      `public` executables can be executed and listed from anywhere.
+      `private` executables can be executed and listed only within their own workspace.
+      `internal` executables can be executed within their own workspace but are not listed.
+      `hidden` executables cannot be executed or listed.
+    enum: [public, private, internal, hidden]
+    default: public
+
+  Tags:
+    type: array
+    items:
+      type: string
+    description: |
+      A list of tags.
+      Tags can be used with list commands to filter returned data.
+
+  Aliases:
+    type: array
+    items:
+      type: string
+    description: Alternate names that can be used to reference the executable in the CLI.
+
+  Annotations:
+    type: object
+    additionalProperties:
+      type: string
+    description: |
+      A map of arbitrary string key/value metadata attached to the object.
+      Annotations are intended for use by external tools and integrations to
+      store system metadata. Unlike tags, annotations are not used for
+      filtering or display in the Flow UI - treat them as opaque state.
+      Keys should be namespaced (e.g. `my-tool.example.com/state`) to avoid
+      collisions between tools.
